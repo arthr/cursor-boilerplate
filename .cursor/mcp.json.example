@@ -1,0 +1,55 @@
+{
+  "_comment": "MCP (Model Context Protocol) Configuration",
+  "_usage": "Rename this file to 'mcp.json' and configure your MCP servers below",
+  "_docs": "https://modelcontextprotocol.io/",
+  
+  "mcpServers": {
+    
+    "supabase": {
+      "_description": "Supabase MCP Server - Database and backend services",
+      "_setup": "Replace PROJECT_REF with your Supabase project reference",
+      "url": "https://mcp.supabase.com/mcp?project_ref=YOUR_PROJECT_REF_HERE"
+    },
+    
+    "firebase": {
+      "_description": "Firebase MCP Server (example - check if available)",
+      "_setup": "Configure Firebase project credentials",
+      "url": "https://mcp.firebase.com/mcp",
+      "config": {
+        "projectId": "YOUR_FIREBASE_PROJECT_ID"
+      }
+    },
+    
+    "custom-api": {
+      "_description": "Custom MCP Server - Replace with your own API endpoint",
+      "_setup": "Point to your custom MCP-compliant server",
+      "url": "https://your-api.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY_HERE"
+      }
+    },
+    
+    "local-dev": {
+      "_description": "Local development MCP server",
+      "_setup": "For testing MCP integration locally",
+      "_comment": "Uncomment to use local server during development",
+      "disabled": true,
+      "url": "http://localhost:3000/mcp"
+    }
+    
+  },
+  
+  "_notes": [
+    "Remove servers you don't need",
+    "Add authentication/headers as required by your MCP server",
+    "Set 'disabled: true' to temporarily disable a server without deleting config",
+    "Environment-specific configs can be managed via separate files (mcp.dev.json, mcp.prod.json)"
+  ],
+  
+  "_security": [
+    "Never commit API keys or secrets to version control",
+    "Use environment variables for sensitive data",
+    "Add mcp.json to .gitignore (keep mcp.json.example tracked)"
+  ]
+}
+
